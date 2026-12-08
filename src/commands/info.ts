@@ -11,6 +11,7 @@ import {
 } from "discord.js";
 import { Command } from "../base/classes/command.js";
 import { Colors } from "../base/colors.js";
+import { Emojis } from "../base/emojis.js";
 import { formatDuration, truncate } from "../functions/format.js";
 import { getOrbitConfig } from "../functions/orbit.js";
 import packageInfo from "../../package.json"
@@ -61,7 +62,7 @@ export default new Command({
       )
       .addFields(
         {
-          name: "<:robot:1578522166419390578> Bot Information",
+          name: `${Emojis.robot} Bot Information`,
           value: [
             `**Servers:** ${client.guilds.cache.size}`,
             `**Commands:** ${commandNames.length}`,
@@ -70,7 +71,7 @@ export default new Command({
           inline: true,
         },
         {
-          name: "<:rocket:1578521882741837844> Quick start",
+          name: `${Emojis.rocket} Quick start`,
           value: [
             "`/link` to connect this server to an Orbit workspace",
             "`/workspace` to view the linked workspace",
@@ -80,7 +81,7 @@ export default new Command({
           inline: false,
         },
         {
-          name: "<:heart:1578520878986301604> Contributors",
+          name: `${Emojis.heart} Contributors`,
           value: contributors.join("\n"),
           inline: false,
         },

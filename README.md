@@ -43,6 +43,9 @@ Environment variables (`.env`):
 | `ORBIT_WORKSPACE_ID` | no | Default workspace / Roblox group ID |
 | `ORBIT_API_KEY` | no | Default Orbit API key (`orbit_...`) |
 | `DATABASE_PATH` | no | SQLite file location (default `./data/orbit-bot.db`) |
+| `EMOJI_ROBOT` | no | Override for the `/info` "Bot Information" emoji (markup or unicode) |
+| `EMOJI_ROCKET` | no | Override for the `/info` "Quick start" emoji (markup or unicode) |
+| `EMOJI_HEART` | no | Override for the `/info` "Contributors" emoji (markup or unicode) |
 | `SESSION_ANNOUNCEMENTS_CHANNEL_ID` | no | Fallback announcement channel |
 | `SESSION_ANNOUNCEMENTS_ROLE_ID` | no | Fallback reminder ping role |
 | `SESSION_ANNOUNCEMENTS_INTERVAL_MINUTES` | no | Poll interval in minutes (default `3`) |
@@ -137,6 +140,28 @@ For single-server deployments you can also configure the channel through
 `SESSION_ANNOUNCEMENTS_INTERVAL_MINUTES` in `.env`; the Discord command overrides those values.
 When `GUILD_ID` is set, the environment fallback only applies to that server.
 
+## Custom emojis
+
+`/info` uses three custom emojis. Their built-in defaults reference emojis from the **official
+Orbit Discord server**, so they only render for bots that are also in that server. Self-hosted
+copies should override them with emojis their bot can see, or with plain unicode:
+
+```env
+EMOJI_ROBOT="<:robot:123456789012345678>"
+EMOJI_ROCKET="🚀"
+EMOJI_HEART="❤️"
+```
+
+| Variable | Default | Used for |
+| --- | --- | --- |
+| `EMOJI_ROBOT` | `<:robot:1578522166419390578>` | `/info` → Bot Information |
+| `EMOJI_ROCKET` | `<:rocket:1578521882741837844>` | `/info` → Quick start |
+| `EMOJI_HEART` | `<:heart:1578520878986301604>` | `/info` → Contributors |
+
+The defaults live in [`src/base/emojis.ts`](src/base/emojis.ts). Do not add new custom emoji IDs
+that only exist in the official server without adding an override — see
+[CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Database
 
 The bot uses Drizzle with Bun's built-in SQLite driver:
@@ -173,6 +198,17 @@ docker run -d --name orbit-bot \
   -v orbit-bot-data:/data \
   ghcr.io/tiagoodevs/orbit-bot:<version>
 ```
+
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, project
+structure, and the custom emoji rules. Before opening a pull request, run:
+
+```bash
+bun run typecheck
+```
+
+CI runs the same typecheck on every push and pull request.
 
 ## Notes
 

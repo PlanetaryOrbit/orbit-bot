@@ -20,6 +20,12 @@ const envSchema = z.object({
   SESSION_ANNOUNCEMENTS_ROLE_ID: optionalString,
   SESSION_ANNOUNCEMENTS_INTERVAL_MINUTES: optionalString,
 
+  // Optional overrides for the emojis used by /info. Accepts custom emoji
+  // markup (<:name:id>) or plain unicode.
+  EMOJI_ROBOT: optionalString,
+  EMOJI_ROCKET: optionalString,
+  EMOJI_HEART: optionalString,
+
   // Drizzle / Bun SQLite database file.
   DATABASE_PATH: z.preprocess(
     emptyToUndefined,
