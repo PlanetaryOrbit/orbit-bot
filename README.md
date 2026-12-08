@@ -1,6 +1,6 @@
 # Orbit Bot
 
-[![CI](https://github.com/planetaryorbit/orbit-bot/actions/workflows/ci.yml/badge.svg)](https://github.com/tiagoodevs/orbit-bot/actions/workflows/ci.yml)
+[![CI](https://github.com/PlanetaryOrbit/orbit-bot/actions/workflows/ci.yml/badge.svg)](https://github.com/PlanetaryOrbit/orbit-bot/actions/workflows/ci.yml)
 [![Bun](https://img.shields.io/badge/Bun-1.4-black?logo=bun&logoColor=white)](https://bun.sh)
 [![discord.js](https://img.shields.io/badge/discord.js-14-5865F2?logo=discord&logoColor=white)](https://discord.js.org)
 [![Docker](https://img.shields.io/badge/ghcr.io-orbit--bot-2496ED?logo=docker&logoColor=white)](https://github.com/tiagoodevs/orbit-bot/pkgs/container/orbit-bot)
