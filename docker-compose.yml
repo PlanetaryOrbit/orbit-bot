@@ -1,0 +1,16 @@
+services:
+  bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      NODE_ENV: production
+      DATABASE_PATH: /data/orbit-bot.db
+    env_file:
+      - .env
+    volumes:
+      - orbit-bot-data:/data
+    restart: unless-stopped
+
+volumes:
+  orbit-bot-data:

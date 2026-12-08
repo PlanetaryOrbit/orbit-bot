@@ -1,0 +1,31 @@
+{
+  "name": "orbit-bot",
+  "version": "1.0.0",
+  "packageManager": "bun",
+  "description": "Discord bot for Orbit workspaces",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "bun run --watch ./src/index.ts",
+    "start": "bun run ./src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:push": "drizzle-kit push",
+    "db:studio": "drizzle-kit studio"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/bun": "^1.3.14",
+    "drizzle-kit": "^0.31.11",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "chalk": "^6.0.0",
+    "discord.js": "^14.27.0",
+    "dotenv": "^17.4.2",
+    "drizzle-orm": "^0.45.4",
+    "fastify": "^5.11.2",
+    "zod": "^4.4.3"
+  }
+}
